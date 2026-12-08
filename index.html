@@ -1044,12 +1044,29 @@ function openSettings(){
    +'<div class="note" style="margin-bottom:6px">'+curEntry().block.n+' · week '+(D.pos.w+1)+' · day '+(D.pos.d+1)+'</div>'
    +'<div style="display:flex;gap:6px"><button class="btn-ghost" style="flex:1" onclick="stepBack()">← BACK A DAY</button>'
    +'<button class="btn-ghost" style="flex:1" onclick="advance();save();closeModal();rHome()">SKIP A DAY →</button></div>'
+   +'<div class="flbl" style="margin-top:12px">JUMP STRAIGHT TO</div>'
+   +'<div style="display:flex;gap:6px"><button class="btn-ghost" style="flex:1" onclick="askJump(\'ts\')">1RM TEST WEEK</button>'
+   +'<button class="btn-ghost" style="flex:1" onclick="askJump(\'ph\')">PHUL WEEK 1</button></div>'
    +'<div style="height:18px"></div><div class="flbl">BACKUP</div>'
    +'<div class="note" style="margin-bottom:6px">Everything lives on this phone. Clearing Safari data wipes it. Export every few weeks and drop the file in iCloud or email it to yourself.</div>'
    +'<div style="display:flex;gap:6px"><button class="btn-ghost" style="flex:1" onclick="doExport()">EXPORT JSON</button>'
    +'<button class="btn-ghost" style="flex:1" onclick="doImport()">IMPORT</button></div>'
    +'<div style="height:18px"></div>'
    +'<button class="btn-ghost" style="width:100%;border-color:var(--fire);color:var(--fire)" onclick="hardReset()">RESET EVERYTHING</button>');
+}
+function askJump(id){
+  var bi=-1; BLOCKS.forEach(function(b,i){if(b.id===id)bi=i;});
+  if(bi<0)return;
+  var n=BLOCKS[bi].n;
+  openModal('<div class="mtitle">JUMP TO '+n+'?</div><div class="note">Moves your position to week 1, day 1 of '+n+'. Training maxes, est 1RMs and every logged session stay exactly as they are. You can undo it from the Home screen.</div>'
+   +'<div class="dbtns"><button class="dcancel" onclick="closeModal()">NO</button>'
+   +'<button class="dok" onclick="jumpTo(\''+id+'\')">JUMP</button></div>');
+}
+function jumpTo(id){
+  var bi=-1; BLOCKS.forEach(function(b,i){if(b.id===id)bi=i;});
+  if(bi<0)return;
+  pushUndo('to '+BLOCKS[bi].n);
+  D.pos={b:bi,w:0,d:0}; save(); closeModal(); toast('NOW IN '+BLOCKS[bi].n); rHome();
 }
 function askResetWt(){
   openModal('<div class="mtitle">RESET PHUL WEIGHTS?</div><div class="note">Clears the saved working weight for every PHUL exercise. Main lifts re-seed from your est 1RM, everything else goes blank. Logged sessions are not touched.</div>'
