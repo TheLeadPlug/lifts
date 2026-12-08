@@ -1,6 +1,6 @@
 /* IRON 5/3/1 — offline shell.
    Bump CACHE on every deploy so the phone picks up the new version. */
-var CACHE = 'iron531-v4';
+var CACHE = 'iron531-v6';
 var SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function (e) {
